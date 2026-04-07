@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yaya Divina — Copywriter & Brand Voice Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #F5EFE4;
+    --parchment-dark: #EDE4D3;
+    --parchment-deep: #E0D5C0;
+    --copper: #A0714F;
+    --copper-light: #C4956A;
+    --copper-dark: #7A5235;
+    --ink: #2A2118;
+    --ink-mid: #4A3D2E;
+    --ink-light: #7A6B54;
+    --ink-faint: #A89880;
+    --rule: rgba(160, 113, 79, 0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    padding: 72px 6vw 64px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 32px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .header-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .header-name em {
+    font-style: italic;
+    color: var(--copper);
+  }
+
+  .header-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-top: 14px;
+  }
+
+  .header-contact {
+    text-align: right;
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    letter-spacing: 0.06em;
+  }
+
+  .header-contact a {
+    color: var(--copper);
+    text-decoration: none;
+    display: block;
+    transition: color 0.2s;
+  }
+
+  .header-contact a:hover { color: var(--copper-dark); }
+
+  /* ─── INTRO ─── */
+  .intro {
+    padding: 64px 6vw 56px;
+    max-width: 780px;
+    animation: fadeUp 0.9s 0.15s ease both;
+  }
+
+  .intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+
+  .intro-rule {
+    width: 48px;
+    height: 1px;
+    background: var(--copper);
+    margin-top: 32px;
+    opacity: 0.7;
+  }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--copper);
+    padding: 0 6vw;
+    margin-bottom: 40px;
+  }
+
+  /* ─── SAMPLES ─── */
+  .samples-section {
+    padding: 64px 0 80px;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+
+  .sample {
+    padding: 0 6vw 64px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 64px;
+  }
+
+  .sample:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .sample-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .sample-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .sample-tag {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    background: var(--copper);
+    padding: 5px 12px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .sample-descriptor {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+
+  .voice-brief {
+    background: var(--parchment-dark);
+    border-left: 2px solid var(--copper-light);
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .voice-brief strong {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--copper-dark);
+    letter-spacing: 0.05em;
+    font-size: 0.67rem;
+    text-transform: uppercase;
+  }
+
+  .copy-blocks {
+    display: grid;
+    gap: 28px;
+  }
+
+  .copy-block {
+    position: relative;
+  }
+
+  .copy-type {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+  }
+
+  .copy-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    padding-left: 20px;
+    border-left: 1px solid var(--parchment-deep);
+  }
+
+  .copy-text.hero {
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-style: italic;
+    color: var(--ink);
+    border-left: 2px solid var(--copper-light);
+    padding-left: 24px;
+  }
+
+  /* ─── CREDENTIALS ─── */
+  .credentials {
+    background: var(--parchment-dark);
+    padding: 64px 6vw;
+    border-top: 1px solid var(--rule);
+    animation: fadeUp 0.9s 0.45s ease both;
+  }
+
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .cred-item {}
+
+  .cred-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .cred-where {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--copper);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .cred-note {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 48px 6vw;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-light);
+  }
+
+  .footer-note {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-email a {
+    font-size: 0.78rem;
+    color: var(--copper);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-email a:hover { color: var(--copper-dark); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    header {
+      grid-template-columns: 1fr;
+    }
+    .header-contact { text-align: left; }
+    .sample-header { grid-template-columns: 1fr; }
+    .sample-tag { align-self: start; width: fit-content; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 class="header-name">Yaya <em>Divina</em></h1>
+    <p class="header-sub">Copywriter &nbsp;·&nbsp; Brand Voice Strategist &nbsp;·&nbsp; Content Writer</p>
+  </div>
+  <div class="header-contact">
+    <a href="mailto:ydivina88@gmail.com">ydivina88@gmail.com</a>
+    <span style="display:block; margin-top:6px; font-size:0.72rem; color:var(--ink-faint);">Remote &nbsp;·&nbsp; Available Now</span>
+  </div>
+</header>
+
+<section class="intro">
+  <p>The following samples are drawn from three active brands built and written entirely by me. Each occupies a distinct emotional register and serves a different audience — demonstrating range, tonal precision, and the ability to hold a voice that is wholly owned and consistently maintained.</p>
+  <div class="intro-rule"></div>
+</section>
+
+<!-- ─── SAMPLE 01 ─── -->
+<section class="samples-section">
+  <p class="section-label">Writing Samples</p>
+
+  <div class="sample">
+    <div class="sample-header">
+      <div>
+        <h2 class="sample-brand">Spirit & Frame</h2>
+        <p class="sample-descriptor">Memory Preservation Studio &nbsp;·&nbsp; spiritandframe.com &nbsp;·&nbsp; @spiritandframe</p>
+      </div>
+      <span class="sample-tag">Brand & Marketing</span>
+    </div>
+
+    <div class="voice-brief">
+      <strong>Voice Brief</strong> &nbsp;—&nbsp; Unhurried. Reverent. Never urgent. Written for families sitting with grief and legacy — people who need to feel held, not sold to. No exclamation points. Ever.
+    </div>
+
+    <div class="copy-blocks">
+      <div class="copy-block">
+        <p class="copy-type">Mother's Day Campaign — Hero Copy</p>
+        <p class="copy-text hero">She didn't leave you nothing. She left you everything — the way she laughed before the punchline, the recipes she never wrote down, the stories that only came out on long drives. Spirit and Frame exists to make sure none of it disappears.</p>
+      </div>
+
+      <div class="copy-block">
+        <p class="copy-type">Product Description — The Heirloom Capsule</p>
+        <p class="copy-text">For the family that has always known they were sitting on something irreplaceable. The Heirloom Capsule is a complete preservation of your people — portraits, documents, recorded testimony, and a handbound archive designed to outlast every hard drive, every cloud subscription, every good intention. This is the one you commission when you are ready to take the work seriously.</p>
+      </div>
+
+      <div class="copy-block">
+        <p class="copy-type">Email Subject Line — Promotional</p>
+        <p class="copy-text">Before it's gone. (15% off through May 1 — for the one you keep meaning to call.)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SAMPLE 02 ─── -->
+  <div class="sample">
+    <div class="sample-header">
+      <div>
+        <h2 class="sample-brand">Softly Noted</h2>
+        <p class="sample-descriptor">Wellness & Boundaries Platform &nbsp;·&nbsp; Instagram: @softlynoted.hq</p>
+      </div>
+      <span class="sample-tag">Social Copy</span>
+    </div>
+
+    <div class="voice-brief">
+      <strong>Voice Brief</strong> &nbsp;—&nbsp; Healing-forward. Intimate without being confessional. Speaks directly to people in active recalibration — building boundaries, recovering from overgiving, learning to trust themselves again. Warm but not soft. Clear but never cold.
+    </div>
+
+    <div class="copy-blocks">
+      <div class="copy-block">
+        <p class="copy-type">Post — Boundaries</p>
+        <p class="copy-text hero">A boundary is not a wall you build to keep people out. It is a door you finally learned you were allowed to close. You are not punishing anyone. You are protecting something that took a long time to grow back.</p>
+      </div>
+
+      <div class="copy-block">
+        <p class="copy-type">Post — Healing in Quiet</p>
+        <p class="copy-text">Not every season announces itself. Sometimes the healing is happening in the silence — in the fact that you slept through the night, that you did not explain yourself, that you chose rest without guilt. That counts. It all counts.</p>
+      </div>
+
+      <div class="copy-block">
+        <p class="copy-type">Post — Self-Trust</p>
+        <p class="copy-text">You already knew. You knew before you asked anyone. You knew before you talked yourself out of it. Part of the work is learning to lead with that knowing instead of apologizing for it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SAMPLE 03 ─── -->
+  <div class="sample">
+    <div class="sample-header">
+      <div>
+        <h2 class="sample-brand">The Brand Oracle</h2>
+        <p class="sample-descriptor">Brand Strategy & Consulting Studio &nbsp;·&nbsp; thebrandoracle.netlify.app</p>
+      </div>
+      <span class="sample-tag">Web & UX Copy</span>
+    </div>
+
+    <div class="voice-brief">
+      <strong>Voice Brief</strong> &nbsp;—&nbsp; Direct. Strategic. Confident without being loud. Written for founders who are done guessing and ready to build something that holds. Respects the reader's intelligence. Never oversells.
+    </div>
+
+    <div class="copy-blocks">
+      <div class="copy-block">
+        <p class="copy-type">Homepage — Hero</p>
+        <p class="copy-text hero">Your brand is already saying something. The question is whether it's saying what you mean.</p>
+      </div>
+
+      <div class="copy-block">
+        <p class="copy-type">Services Page — Brand Voice & Messaging Guide</p>
+        <p class="copy-text">Most brands don't have a voice problem. They have a clarity problem. The Brand Voice and Messaging Guide gives you the language infrastructure your brand has been missing — who you're speaking to, what you stand for, how you sound on every platform, and what you never say. So you stop starting from scratch every time you sit down to write.</p>
+      </div>
+
+      <div class="copy-block">
+        <p class="copy-type">About Page — Opening</p>
+        <p class="copy-text">The Brand Oracle was built for founders who are serious. Not loud — serious. The ones who are building something real and need the strategy to match. Ten years in broadcast production taught me that a brand without a clear voice is just noise with a logo. We fix that.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── CREDENTIALS ─── -->
+<section class="credentials">
+  <p class="section-label" style="padding:0; margin-bottom:0;">Selected Experience</p>
+  <div class="cred-grid">
+
+    <div class="cred-item">
+      <p class="cred-role">Senior Digital Producer</p>
+      <p class="cred-where">OWN: Oprah Winfrey Network &nbsp;·&nbsp; 2021–2024</p>
+      <p class="cred-note">Enforced brand language standards across digital, broadcast, and streaming. Zero margin for off-brand or inaccurate language.</p>
+    </div>
+
+    <div class="cred-item">
+      <p class="cred-role">Brand Voice & Copy Lead</p>
+      <p class="cred-where">Spirit & Frame &nbsp;·&nbsp; 2024–Present</p>
+      <p class="cred-note">Complete brand voice, website copy, product descriptions, campaign messaging, email sequences, and a 39-page ebook — written entirely from scratch.</p>
+    </div>
+
+    <div class="cred-item">
+      <p class="cred-role">Brand Strategist & Copywriter</p>
+      <p class="cred-where">The Brand Oracle &nbsp;·&nbsp; 2024–Present</p>
+      <p class="cred-note">Brand messaging guides, positioning statements, and voice frameworks for small business clients across multiple industries.</p>
+    </div>
+
+    <div class="cred-item">
+      <p class="cred-role">Brand Voice & Copy Lead</p>
+      <p class="cred-where">Softly Noted &nbsp;·&nbsp; 2024–Present</p>
+      <p class="cred-note">All social copy for a healing-forward wellness platform. Complete brand voice guide, content calendar, and posting system maintained independently.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Yaya Divina</span>
+  <span class="footer-note">All copy written and owned by Yaya Divina &nbsp;·&nbsp; Additional samples available upon request</span>
+  <span class="footer-email"><a href="mailto:ydivina88@gmail.com">ydivina88@gmail.com</a></span>
+</footer>
+
+</body>
+</html>
